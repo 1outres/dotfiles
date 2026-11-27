@@ -13,20 +13,16 @@
   # DeepSeek Harness Web UI. Like Paseo, browsers come through an external
   # reverse proxy that terminates TLS for dsh.netbird.loutres.me and reaches this
   # host over NetBird. That proxy must have Pass Host Header on and target port
-  # 3090. dsh itself listens on loopback only, behind loopbackProxy.
+  # 3080.
   services.dsh = {
     enable = true;
     user = username;
-
-    loopbackProxy = {
-      enable = true;
-      listenAddress = private.netbird.homeWslIp;
-      publicHost = "dsh.netbird.loutres.me";
-      selfAuthenticatedPaths = [ "/remote-serial/agent" ];
-    };
+    host = private.netbird.homeWslIp;
+    trustedHosts = [ "dsh.netbird.loutres.me" ];
+    publicUrl = "https://dsh.netbird.loutres.me/";
   };
 
-  systemd.services.nginx = {
+  systemd.services.dsh = {
     after = [ "netbird.service" ];
     wants = [ "netbird.service" ];
   };
