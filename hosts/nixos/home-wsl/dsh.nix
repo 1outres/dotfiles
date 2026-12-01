@@ -1,5 +1,7 @@
 {
   inputs,
+  options,
+  pkgs,
   private,
   username,
   ...
@@ -26,4 +28,15 @@
     after = [ "netbird.service" ];
     wants = [ "netbird.service" ];
   };
+
+  environment.systemPackages = [
+    pkgs.pass
+    pkgs.gnupg
+  ];
+
+  programs.nix-ld.libraries = options.programs.nix-ld.libraries.default ++ [
+    pkgs.libsecret
+    pkgs.glib
+    pkgs.libfido2
+  ];
 }
