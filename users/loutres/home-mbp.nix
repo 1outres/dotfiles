@@ -5,6 +5,7 @@
     ./home.nix
     ../../modules/home/darwin-fonts.nix
     ../../modules/home/darwin-shell.nix
+    ../../modules/home/dsh-serial-agent.nix
     ../../modules/home/ghostty.nix
   ];
 

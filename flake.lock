@@ -284,16 +284,19 @@
     },
     "my-dsh-plugins": {
       "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1795332071,
-        "narHash": "sha256-9L/xNFBamfqoVXD2jcAMc1sYvVOonqE8+v1b+bZ4kxo=",
+        "lastModified": 1796429594,
+        "narHash": "sha256-ybmRBBWphtuGTuLc+HEq92tPWLYL7pHRchBRkgfGBGk=",
         "owner": "1outres",
         "repo": "my-dsh-plugins",
-        "rev": "58dbe03dd9440bfd65bbe3455985954cb2ff167b",
+        "rev": "2cb233e9b08e5de3e2b479004574802334ead81c",
         "type": "github"
       },
       "original": {
@@ -302,7 +305,7 @@
         "type": "github"
       }
     },
-    "nix-darwin_2": {
+    "nix-darwin": {
       "inputs": {
         "nixpkgs": [
           "nixcord",
@@ -349,7 +352,7 @@
     "nixcord": {
       "inputs": {
         "home-manager": "home-manager_2",
-        "nix-darwin": "nix-darwin_2",
+        "nix-darwin": "nix-darwin",
         "nixpkgs": [
           "nixpkgs"
         ],
