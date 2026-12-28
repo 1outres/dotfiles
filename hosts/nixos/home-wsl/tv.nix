@@ -15,8 +15,6 @@ in
     inputs.xit-brk100w-linux.nixosModules.default
   ];
 
-  wsl.interop.register = true;
-
   wsl.usbip = {
     enable = true;
     autoAttach = [ tunerBusId ];
