@@ -10,6 +10,8 @@
 let
   cfg = config.services.dsh;
 
+  withPort = address: "${address}:${toString cfg.port}";
+
   userHome = config.users.users.${cfg.user}.home;
 
   # dsh exits at once when it cannot bind, and an address from a VPN client
@@ -68,6 +70,17 @@ in
       description = ''
         Extra Host authorities (host or host:port) that dsh accepts. Loopback
         and the listen address are always accepted.
+      '';
+    };
+
+    forwardAddresses = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [ ];
+      example = [ "10.0.0.7" ];
+      description = ''
+        Extra IPv4 addresses that forward the dsh port to the listen address.
+        dsh does not wait for them: an address can appear after the start and
+        can go away. dsh accepts them as Host authorities.
       '';
     };
 
@@ -140,7 +153,7 @@ in
           ++ lib.concatMap (host: [
             "--trusted-host"
             host
-          ]) cfg.trustedHosts
+          ]) (cfg.trustedHosts ++ map withPort cfg.forwardAddresses)
           ++ lib.optionals (cfg.publicUrl != null) [
             "--public-url"
             cfg.publicUrl
@@ -148,6 +161,27 @@ in
         );
         Restart = "on-failure";
         RestartSec = 5;
+      };
+    };
+
+    systemd.sockets.dsh-forward = lib.mkIf (cfg.forwardAddresses != [ ]) {
+      description = "Extra addresses of the DeepSeek Harness Web UI";
+      wantedBy = [ "sockets.target" ];
+      listenStreams = map withPort cfg.forwardAddresses;
+      socketConfig.FreeBind = true;
+    };
+
+    systemd.services.dsh-forward = lib.mkIf (cfg.forwardAddresses != [ ]) {
+      description = "Forward extra addresses to the DeepSeek Harness Web UI";
+      requires = [ "dsh-forward.socket" ];
+      after = [ "dsh-forward.socket" ];
+      serviceConfig = {
+        ExecStart = utils.escapeSystemdExecArgs [
+          "${config.systemd.package}/lib/systemd/systemd-socket-proxyd"
+          (withPort cfg.host)
+        ];
+        DynamicUser = true;
+        PrivateTmp = true;
       };
     };
   };

@@ -19,14 +19,12 @@
   services.dsh = {
     enable = true;
     user = username;
-    host = private.netbird.homeWslIp;
-    trustedHosts = [ "dsh.netbird.loutres.me" ];
+    forwardAddresses = [ private.netbird.homeWslIp ];
+    trustedHosts = [
+      "dsh.netbird.loutres.me"
+      "mainpc.tail03233e.ts.net"
+    ];
     publicUrl = "https://dsh.netbird.loutres.me/";
-  };
-
-  systemd.services.dsh = {
-    after = [ "netbird.service" ];
-    wants = [ "netbird.service" ];
   };
 
   environment.systemPackages = [
