@@ -596,6 +596,7 @@
         "paseo": "paseo",
         "private": "private",
         "rikka": "rikka",
+        "xit-brk100w-linux": "xit-brk100w-linux",
         "zen-browser": "zen-browser"
       }
     },
@@ -648,6 +649,26 @@
         "owner": "numtide",
         "repo": "treefmt-nix",
         "type": "github"
+      }
+    },
+    "xit-brk100w-linux": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798463822,
+        "narHash": "sha256-8q0onOXbjpAYGU2EgvXocxvSSawk7wB6T2fyKmdFKqA=",
+        "ref": "refs/heads/main",
+        "rev": "07e0b945d828a983ad4ddc56644e9a242e6eb0e0",
+        "revCount": 96,
+        "type": "git",
+        "url": "ssh://git@github.com/1outres/xit-brk100w-linux.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/1outres/xit-brk100w-linux.git"
       }
     },
     "zen-browser": {

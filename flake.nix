@@ -74,6 +74,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    xit-brk100w-linux = {
+      url = "git+ssh://git@github.com/1outres/xit-brk100w-linux.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # No nixpkgs.follows: the CLI's build takes go_1_24 from the nixpkgs its
     # own flake pins, and our nixpkgs does not have to keep that attribute.
     mni.url = "github:mNi-Cloud/cli";

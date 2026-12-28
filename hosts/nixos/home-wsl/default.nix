@@ -26,6 +26,7 @@ in
     inputs.self.nixosModules.mosh
     ./dsh.nix
     ./paseo.nix
+    ./tv.nix
   ];
 
   # Mirrored networking shares the port space with Windows, whose own OpenSSH
