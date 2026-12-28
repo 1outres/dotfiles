@@ -548,11 +548,11 @@
     },
     "private": {
       "locked": {
-        "lastModified": 1798449897,
-        "narHash": "sha256-0NipffMNUr/KBActEmWEJLFcNoqkZCjNtDKHkDbF+WM=",
+        "lastModified": 1798474098,
+        "narHash": "sha256-FHBQqM3IPUBjBnh8t3qn5eKaYIHAegDjuSvuU7rTo4o=",
         "ref": "refs/heads/main",
-        "rev": "5b63a0be3b1dc7fa167c13a5ce50496b958af502",
-        "revCount": 46,
+        "rev": "a6e8fcac1a712043c97e489429e8a32d40a51303",
+        "revCount": 52,
         "type": "git",
         "url": "ssh://git@github.com/1outres/dotfiles-private.git"
       },

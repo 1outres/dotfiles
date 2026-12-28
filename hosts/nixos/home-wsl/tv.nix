@@ -2,6 +2,7 @@
   inputs,
   lib,
   pkgs,
+  private,
   ...
 }:
 
@@ -25,6 +26,8 @@ in
   services.xit-brk100w = {
     enable = true;
     firmwarePath = "/var/lib/xit/mb86m01_assp_osec_idle.bin";
+    listenAddress = "0.0.0.0";
+    allowedClients = [ private.netbird.tv1Ip ];
   };
 
   systemd.services.xit-brk100w-usbip-modules = {
