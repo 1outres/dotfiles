@@ -37,7 +37,7 @@ in
     };
   };
 
-  systemd.services."usbip-auto-attach@${tunerBusId}" = {
+  systemd.services."usbip-auto-attach@" = {
     requires = [ usbipModulesUnit ];
     after = [ usbipModulesUnit ];
   };
